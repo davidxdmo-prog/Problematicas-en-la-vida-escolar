@@ -1,0 +1,1641 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+    <title>AcompañarCBA · Situaciones complejas</title>
+
+    <!-- ÍCONO DE LA APP PARA PANTALLA DE INICIO -->
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏫</text></svg>" />
+    <link rel="apple-touch-icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏫</text></svg>" />
+    <meta name="apple-mobile-web-app-title" content="AcompañarCBA" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+
+    <style>
+        /* ── RESET Y VARIABLES ── */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: #F5F2ED;
+            color: #1A1A1A;
+            min-height: 100vh;
+            min-height: 100dvh;
+            transition: background 0.3s, color 0.3s;
+        }
+
+        /* ═══════════════════════════════════════════
+           MODO OSCURO
+           ═══════════════════════════════════════════ */
+        @media (prefers-color-scheme: dark) {
+            body {
+                background: #0A0A0A !important;
+                color: #FFFFFF !important;
+            }
+
+            .home-header h1 {
+                color: #FFFFFF !important;
+            }
+            .home-header p {
+                color: #CCCCCC !important;
+            }
+            .badge {
+                background: #2A1F14 !important;
+                color: #F5B86A !important;
+                border: 1px solid #4A3520 !important;
+            }
+            .doc-btn {
+                background: #3E5F8A !important;
+                color: #FFFFFF !important;
+            }
+
+            .card {
+                background: #1A1A1A !important;
+                border-color: #333333 !important;
+                box-shadow: 0 4px 16px rgba(0, 0, 0, 0.6) !important;
+            }
+            .card-title {
+                color: #FFFFFF !important;
+            }
+            .card-sub {
+                color: #BBBBBB !important;
+            }
+            .card-arrow {
+                color: #666666 !important;
+            }
+            .actors-menu-btn .card-title {
+                color: #FFFFFF !important;
+            }
+            .actors-menu-btn .card-sub {
+                color: #BBBBBB !important;
+            }
+
+            .slide-card {
+                background: #1A1A1A !important;
+                border: 1px solid #333333 !important;
+                box-shadow: 0 8px 30px rgba(0, 0, 0, 0.7) !important;
+            }
+
+            .point-text {
+                color: #E8E8E8 !important;
+            }
+            .point-text.alert {
+                color: #F08070 !important;
+            }
+
+            .slide-note {
+                background: #252525 !important;
+                color: #CCCCCC !important;
+                border-left: 3px solid #444444 !important;
+            }
+            .slide-note strong {
+                color: #FFFFFF !important;
+            }
+
+            .ficha-recordatorio {
+                background: #2A1F14 !important;
+                color: #D4C4A8 !important;
+                border-left: 4px solid #F5B86A !important;
+            }
+            .ficha-recordatorio strong {
+                color: #F5E8D0 !important;
+            }
+
+            .pres-header {
+                /* el background se asigna desde JS */;
+            }
+
+            .pres-topic-name {
+                color: #FFFFFF !important;
+            }
+            .pres-topic-sub {
+                color: rgba(255, 255, 255, 0.85) !important;
+            }
+            .slide-count {
+                color: rgba(255, 255, 255, 0.85) !important;
+            }
+            .back-btn {
+                background: rgba(255, 255, 255, 0.2) !important;
+                color: #FFFFFF !important;
+            }
+            .back-btn:active {
+                background: rgba(255, 255, 255, 0.35) !important;
+            }
+
+            .progress-bar-wrap {
+                background: rgba(255, 255, 255, 0.1) !important;
+            }
+            .progress-dot {
+                border-color: #333333 !important;
+                box-shadow: 0 0 12px rgba(255,255,255,0.15) !important;
+            }
+
+            .nav-btn.prev {
+                background: #2A2A2A !important;
+                color: #DDDDDD !important;
+                border: 1px solid #444444 !important;
+            }
+            .nav-btn.next {
+                color: #FFFFFF !important;
+                text-shadow: 0 1px 6px rgba(0, 0, 0, 0.5) !important;
+                box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3) !important;
+            }
+            .nav-btn:disabled {
+                opacity: 0.25 !important;
+            }
+
+            .home-footer {
+                color: #888888 !important;
+            }
+
+            .slide-source {
+                border-top-color: rgba(255, 255, 255, 0.08) !important;
+                color: #777777 !important;
+            }
+
+            .slide-card.slide-out {
+                opacity: 0.5;
+                transform: translateX(-60px) scale(0.95);
+            }
+
+            .slide-card.compact .point-text {
+                color: #E0E0E8 !important;
+            }
+            .slide-card.compact .slide-note {
+                background: #20202A !important;
+                color: #C0C0CC !important;
+            }
+            .slide-card.compact .ficha-recordatorio {
+                background: #282018 !important;
+                color: #C8B8A0 !important;
+            }
+            .slide-card.compact .slide-source {
+                color: #8888A0 !important;
+                border-top-color: rgba(255, 255, 255, 0.06) !important;
+            }
+        }
+
+        /* ── HOME ── */
+        .home {
+            max-width: 480px;
+            margin: 0 auto;
+            padding: 0 0 40px;
+        }
+        .home-header {
+            padding: 32px 20px 20px;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            position: relative;
+        }
+        .home-header h1 {
+            font-size: 22px;
+            font-weight: 700;
+            color: #1A1A1A;
+            line-height: 1.3;
+        }
+        .home-header p {
+            font-size: 13px;
+            color: #7A7268;
+            margin-top: 6px;
+            line-height: 1.5;
+        }
+        .badge {
+            display: inline-block;
+            background: #FDF0E4;
+            color: #B86A2A;
+            font-size: 11px;
+            font-weight: 600;
+            padding: 3px 10px;
+            border-radius: 20px;
+            margin-bottom: 10px;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+        }
+        .doc-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background: #3E5F8A;
+            color: #fff;
+            text-decoration: none;
+            font-size: 12.5px;
+            font-weight: 600;
+            padding: 10px 18px;
+            border-radius: 12px;
+            margin-top: 16px;
+            box-shadow: 0 2px 6px rgba(62, 95, 138, 0.15);
+            transition: background 0.15s, transform 0.1s;
+        }
+        .doc-btn:active {
+            background: #2E4B70;
+            transform: scale(0.98);
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            padding: 0 14px;
+        }
+
+        /* ── TARJETAS CON HOVER MEJORADO ── */
+        .card {
+            background: #fff;
+            border-radius: 14px;
+            padding: 16px 14px;
+            cursor: pointer;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.07), 0 4px 12px rgba(0, 0, 0, 0.05);
+            position: relative;
+            overflow: hidden;
+            border: 1px solid rgba(0, 0, 0, 0.04);
+            opacity: 0;
+            transform: translateY(20px);
+            animation: cardEntrance 0.4s ease forwards;
+            transition: transform 0.25s cubic-bezier(0.2, 0.9, 0.3, 1), box-shadow 0.25s ease, background 0.2s, border-color 0.2s;
+        }
+        .card:nth-child(1) { animation-delay: 0.05s; }
+        .card:nth-child(2) { animation-delay: 0.10s; }
+        .card:nth-child(3) { animation-delay: 0.15s; }
+        .card:nth-child(4) { animation-delay: 0.20s; }
+        .card:nth-child(5) { animation-delay: 0.25s; }
+        .card:nth-child(6) { animation-delay: 0.30s; }
+        .card:nth-child(7) { animation-delay: 0.35s; }
+        .card:nth-child(8) { animation-delay: 0.40s; }
+        .card:nth-child(9) { animation-delay: 0.45s; }
+        .card:nth-child(10) { animation-delay: 0.50s; }
+        .card:nth-child(11) { animation-delay: 0.55s; }
+        .card:nth-child(12) { animation-delay: 0.60s; }
+
+        @keyframes cardEntrance {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media (hover: hover) {
+            .card:hover {
+                transform: translateY(-6px) scale(1.02);
+                box-shadow: 0 16px 40px rgba(0, 0, 0, 0.15), 0 4px 12px rgba(0, 0, 0, 0.06);
+            }
+            .card:hover .card-accent {
+                width: 8px;
+            }
+        }
+
+        .card:active {
+            transform: scale(0.97);
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+        }
+
+        .card-accent {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+            transition: width 0.2s;
+        }
+        .card-title {
+            font-size: 12.5px;
+            font-weight: 700;
+            color: #1A1A1A;
+            line-height: 1.35;
+            margin-top: 4px;
+        }
+        .card-sub {
+            font-size: 11px;
+            color: #9A9080;
+            margin-top: 4px;
+            line-height: 1.3;
+        }
+        .card-arrow {
+            position: absolute;
+            bottom: 12px;
+            right: 12px;
+            font-size: 14px;
+            opacity: 0.3;
+        }
+
+        .actors-menu-btn .card-title {
+            color: #1A1A1A;
+        }
+        .actors-menu-btn .card-sub {
+            color: #9A9080;
+        }
+
+        .home-footer {
+            text-align: center;
+            margin-top: 24px;
+            font-size: 11px;
+            color: #B0A898;
+            padding: 0 20px;
+        }
+
+        /* ── PRESENTACIÓN (SLIDES) ── */
+        .pres {
+            max-width: 480px;
+            margin: 0 auto;
+            min-height: 100vh;
+            min-height: 100dvh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .pres-header {
+            padding: 16px 16px 14px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+
+        .back-btn {
+            background: rgba(255, 255, 255, 0.25);
+            border: none;
+            border-radius: 50%;
+            width: 36px;
+            height: 36px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 18px;
+            color: #fff;
+            flex-shrink: 0;
+            transition: background 0.15s;
+        }
+        .back-btn:active {
+            background: rgba(255, 255, 255, 0.4);
+        }
+
+        .pres-header-text {
+            flex: 1;
+            overflow: hidden;
+        }
+        .pres-topic-name {
+            font-size: 14px;
+            font-weight: 700;
+            color: #fff;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .pres-topic-sub {
+            font-size: 11px;
+            color: rgba(255, 255, 255, 0.75);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .slide-count {
+            font-size: 12px;
+            font-weight: 600;
+            color: rgba(255, 255, 255, 0.8);
+            flex-shrink: 0;
+        }
+
+        /* ── BARRA DE PROGRESO CON PUNTO ── */
+        .progress-bar-wrap {
+            position: relative;
+            width: 100%;
+            height: 4px;
+            background: rgba(255, 255, 255, 0.25);
+            margin-top: 4px;
+        }
+        .progress-bar-fill {
+            height: 100%;
+            background: #fff;
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+        .progress-dot {
+            position: absolute;
+            top: 50%;
+            transform: translate(-50%, -50%);
+            width: 14px;
+            height: 14px;
+            background: #fff;
+            border-radius: 50%;
+            box-shadow: 0 0 10px rgba(255,255,255,0.5);
+            transition: left 0.3s ease;
+            border: 2px solid rgba(0,0,0,0.2);
+            pointer-events: none;
+        }
+
+        .slide-area {
+            flex: 1;
+            padding: 12px 16px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .slide-container {
+            position: relative;
+            width: 100%;
+            min-height: 300px;
+            height: auto;
+        }
+
+        /* ── ESTILO BASE DE LA TARJETA ── */
+        .slide-card {
+            background: #fff;
+            border-radius: 18px;
+            padding: 14px 16px 14px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+            transition: background 0.3s, border-color 0.3s, box-shadow 0.3s, transform 0.35s cubic-bezier(0.2, 0.9, 0.3, 1), opacity 0.35s ease;
+            display: flex;
+            flex-direction: column;
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: auto;
+            max-height: 75vh;
+            overflow-y: auto;
+            overflow-x: hidden;
+            word-break: break-word;
+            backface-visibility: hidden;
+            will-change: transform, opacity;
+            padding-right: 4px;
+        }
+
+        /* ── ESTILO COMPACTO (se activa automáticamente con JavaScript) ── */
+        .slide-card.compact {
+            padding: 6px 12px 8px !important;
+        }
+        .slide-card.compact .slide-heading {
+            font-size: 16px !important;
+            margin-bottom: 4px !important;
+        }
+        .slide-card.compact .slide-heading-accent {
+            margin-bottom: 6px !important;
+        }
+        .slide-card.compact .slide-points {
+            gap: 3px !important;
+        }
+        .slide-card.compact .slide-point {
+            gap: 3px !important;
+        }
+        .slide-card.compact .point-text {
+            font-size: 13.5px !important; /* Antes 12.5px */
+            line-height: 1.4 !important;
+        }
+        .slide-card.compact .point-dot {
+            width: 5px !important;
+            height: 5px !important;
+            margin-top: 3px !important;
+        }
+        .slide-card.compact .slide-note {
+            margin-top: 8px !important;
+            padding: 6px 10px !important;
+            font-size: 11px !important;
+        }
+        .slide-card.compact .ficha-recordatorio {
+            margin-top: 8px !important;
+            padding: 6px 10px !important;
+            font-size: 10px !important;
+        }
+        .slide-card.compact .slide-source {
+            padding-top: 6px !important;
+            margin-top: 8px !important;
+            font-size: 9px !important;
+        }
+
+        .slide-card.slide-in {
+            animation: slideIn 0.35s cubic-bezier(0.2, 0.9, 0.3, 1) forwards;
+        }
+
+        .slide-card.slide-out {
+            animation: slideOut 0.35s cubic-bezier(0.2, 0.9, 0.3, 1) forwards;
+            pointer-events: none;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0.4;
+                transform: translateX(40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes slideOut {
+            from {
+                opacity: 1;
+                transform: translateX(0);
+            }
+            to {
+                opacity: 0;
+                transform: translateX(-60px);
+            }
+        }
+
+        .slide-heading {
+            font-size: 18px;
+            font-weight: 800;
+            color: #1A1A1A;
+            margin-top: 0;
+            margin-bottom: 8px;
+            line-height: 1.3;
+            transition: color 0.3s;
+        }
+
+        .slide-heading-accent {
+            display: block;
+            width: 32px;
+            height: 4px;
+            border-radius: 2px;
+            margin-bottom: 10px;
+        }
+
+        .slide-points {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+        .slide-point {
+            display: flex;
+            gap: 5px;
+            align-items: flex-start;
+        }
+        .point-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            flex-shrink: 0;
+            margin-top: 4px;
+        }
+        .point-text {
+            font-size: 14px;
+            color: #2A2A2A;
+            line-height: 1.5;
+        }
+        .point-text.alert {
+            color: #B33A2A;
+            font-weight: 600;
+        }
+
+        .slide-note {
+            margin-top: 12px;
+            background: #F7F5F2;
+            border-radius: 10px;
+            padding: 8px 12px;
+            font-size: 12px;
+            color: #7A7268;
+            line-height: 1.5;
+        }
+        .slide-note strong {
+            color: #1A1A1A;
+        }
+
+        .ficha-recordatorio {
+            margin-top: 12px;
+            padding: 8px 12px;
+            background: #FDF0E4;
+            border-radius: 10px;
+            font-size: 11px;
+            color: #7A5A2A;
+            border-left: 3px solid #E8A84A;
+        }
+        .ficha-recordatorio strong {
+            color: #5A3A1A;
+        }
+
+        .slide-source {
+            margin-top: auto;
+            padding-top: 10px;
+            margin-top: 12px;
+            border-top: 1px solid #EEEEEA;
+            font-size: 10px;
+            color: #B0A898;
+            text-align: center;
+            letter-spacing: 0.3px;
+        }
+
+        /* ── NAVEGACIÓN ── */
+        .nav {
+            display: flex;
+            gap: 10px;
+            padding: 8px 16px calc(34px + env(safe-area-inset-bottom, 0px));
+        }
+        .nav-btn {
+            flex: 1;
+            padding: 14px;
+            border: none;
+            border-radius: 13px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: opacity 0.15s, transform 0.1s, background 0.2s, color 0.2s;
+        }
+        .nav-btn:active {
+            transform: scale(0.97);
+        }
+        .nav-btn.prev {
+            background: #F0EDE8;
+            color: #5A5248;
+        }
+        .nav-btn.next {
+            color: #fff;
+        }
+        .nav-btn:disabled {
+            opacity: 0.3;
+            pointer-events: none;
+        }
+
+        /* ── RESPONSIVE ── */
+        @media (min-width: 600px) {
+            .home { max-width: 860px; }
+            .home-header { padding: 40px 28px 24px; }
+            .home-header h1 { font-size: 28px; }
+            .home-header p { font-size: 15px; }
+            .grid { grid-template-columns: repeat(3, 1fr); gap: 14px; padding: 0 24px; }
+            .card { padding: 18px 16px; }
+            .card-title { font-size: 14px; }
+            .card-sub { font-size: 12px; }
+            .badge { font-size: 12px; padding: 4px 14px; }
+            .pres { max-width: 680px; }
+            .slide-card { padding: 16px 18px 16px; max-height: 65vh; }
+            .slide-heading { font-size: 19px; margin-bottom: 10px; }
+            .slide-heading-accent { margin-bottom: 12px; }
+            .point-text { font-size: 14.5px; }
+            .nav-btn { font-size: 16px; padding: 16px; }
+            .pres-topic-name { font-size: 16px; }
+            .ficha-recordatorio { font-size: 12px; }
+            .slide-source { font-size: 10.5px; }
+            .slide-card.compact { padding: 8px 14px 10px !important; }
+            .slide-card.compact .slide-heading { font-size: 17px !important; margin-bottom: 5px !important; }
+            .slide-card.compact .point-text { font-size: 14px !important; } /* Antes 13px */
+        }
+
+        @media (min-width: 1024px) {
+            .home { max-width: 1100px; }
+            .grid { grid-template-columns: repeat(4, 1fr); gap: 16px; padding: 0 32px; }
+            .home-header { padding: 48px 32px 28px; }
+            .home-header h1 { font-size: 32px; }
+            .card { padding: 20px 18px; border-radius: 16px; }
+            .card-title { font-size: 14.5px; }
+            .pres { max-width: 760px; }
+            .slide-card { padding: 18px 22px 18px; max-height: 60vh; }
+            .slide-heading { font-size: 21px; margin-bottom: 12px; }
+            .slide-heading-accent { margin-bottom: 14px; }
+            .point-text { font-size: 15px; line-height: 1.5; }
+            .slide-points { gap: 6px; }
+            .slide-point { gap: 6px; }
+            .nav { padding: 8px 24px 32px; }
+            .nav-btn { font-size: 16px; padding: 16px 24px; border-radius: 14px; }
+            .pres-header { padding: 18px 24px 16px; }
+            .pres-topic-name { font-size: 17px; }
+            .home-footer { font-size: 12px; margin-top: 32px; }
+            .doc-btn { font-size: 14px; padding: 12px 22px; border-radius: 14px; }
+            .slide-source { font-size: 11px; }
+            .slide-card.compact { padding: 10px 16px 12px !important; }
+            .slide-card.compact .slide-heading { font-size: 18px !important; margin-bottom: 6px !important; }
+            .slide-card.compact .point-text { font-size: 14.5px !important; } /* Antes 13.5px */
+            .slide-card.compact .slide-points { gap: 4px !important; }
+            .slide-card.compact .slide-point { gap: 4px !important; }
+        }
+
+        @media (max-width: 480px) {
+            .slide-card {
+                padding: 10px 12px 12px !important;
+                max-height: 78vh;
+            }
+            .point-text {
+                font-size: 13px !important;
+                line-height: 1.4 !important;
+            }
+            .slide-heading {
+                font-size: 16px !important;
+                margin-bottom: 6px !important;
+            }
+            .slide-heading-accent {
+                margin-bottom: 8px !important;
+            }
+            .slide-points {
+                gap: 4px !important;
+            }
+            .slide-point {
+                gap: 4px !important;
+            }
+            .ficha-recordatorio {
+                font-size: 10px !important;
+                padding: 6px 10px !important;
+            }
+            .slide-source {
+                font-size: 9px !important;
+                padding-top: 8px !important;
+                margin-top: 10px !important;
+            }
+            .slide-note {
+                font-size: 11px !important;
+                padding: 6px 10px !important;
+                margin-top: 10px !important;
+            }
+            .point-dot {
+                width: 6px !important;
+                height: 6px !important;
+                margin-top: 3px !important;
+            }
+            .slide-card.compact {
+                padding: 4px 8px 6px !important;
+            }
+            .slide-card.compact .slide-heading {
+                font-size: 14px !important;
+                margin-bottom: 3px !important;
+            }
+            .slide-card.compact .slide-heading-accent {
+                margin-bottom: 4px !important;
+            }
+            .slide-card.compact .point-text {
+                font-size: 12.5px !important; /* Antes 11.5px */
+                line-height: 1.3 !important;
+            }
+            .slide-card.compact .slide-points {
+                gap: 2px !important;
+            }
+            .slide-card.compact .slide-point {
+                gap: 2px !important;
+            }
+            .slide-card.compact .point-dot {
+                width: 4px !important;
+                height: 4px !important;
+                margin-top: 2px !important;
+            }
+            .slide-card.compact .ficha-recordatorio {
+                font-size: 9px !important;
+                padding: 4px 8px !important;
+            }
+            .slide-card.compact .slide-note {
+                font-size: 10px !important;
+                padding: 4px 8px !important;
+            }
+            .slide-card.compact .slide-source {
+                font-size: 8px !important;
+                padding-top: 4px !important;
+                margin-top: 6px !important;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="app"></div>
+
+    <script>
+        // ────────────────────────────────────────────
+        // BASE DE DATOS DE PROBLEMÁTICAS - CON CORREOS ELECTRÓNICOS
+        // ────────────────────────────────────────────
+
+        const TOPICS = [{
+            color: "#C96A2E",
+            title: "Acoso entre pares",
+            subtitle: "Bullying",
+            slides: [
+                { heading: "¿Qué es el bullying?", points: [
+                        "Agresión sistemática y repetida hacia un/a estudiante por compañeros/as",
+                        "Se basa en una relación asimétrica de poder entre agresor/a y víctima",
+                        "Puede ser física, verbal, psicológica o social (aislamiento)",
+                        "El grupo sostiene la situación: con risas, burlas o indiferencia",
+                        "No es un conflicto puntual — requiere abordaje institucional sostenido"
+                    ] },
+                { heading: "¿Cómo identificarlo?", points: [
+                        "¿Ocurre entre estudiantes?",
+                        "¿Se repite en el tiempo hacia la misma persona?",
+                        "¿La víctima siente que no puede defenderse ni terminar la situación?",
+                        "¿El grupo lo sostiene de forma activa o pasiva?"
+                    ], note: "Si respondés SÍ a todas: estás ante una situación de bullying." },
+                { heading: "Primeras acciones", points: [
+                        "⚠️ Comunicar inmediatamente a Dirección: los docentes no somos detectives ni podemos accionar solos",
+                        "Intervenir de inmediato — no minimizar ni naturalizar las agresiones",
+                        "Escuchar a quien sufre, sin juzgar ni emitir opiniones personales",
+                        "Acordar de manera conjunta con el equipo directivo las acciones a seguir",
+                        "Convocar a las familias involucradas e informarlas formalmente",
+                        "Hablar con los testigos de la situación, uno a uno, en privado",
+                        "📌 Las sanciones deben ser pedagógicas y reparatorias, no expulsivas — en el marco del AEC"
+                    ] },
+                { heading: "Actores y recursos de contacto", points: [
+                        "Adulto/a que advierte → Equipo Directivo Institucional",
+                        "EPAE Interior (Región Traslasierra): Tel. 0351-4462400 (Int. 2614) - Email: subdir.trayectoriaseducativas@gmail.com",
+                        "Prog. Convivencia Escolar y Buen Trato: Tel. 0351-4462400 (Int. 2514) - Email: convivenciaybuentrato@cba.gov.ar",
+                        "Familias de los estudiantes (Convocatoria obligatoria por Dirección)",
+                        "Seguimiento sostenido y revisión del AEC (Acuerdo Escolar de Convivencia)",
+                        "📌 El AEC debe ser revisado y actualizado participativamente con toda la comunidad"
+                    ] }
+            ]
+        }, {
+            color: "#2563A8",
+            title: "Vulneración de derechos",
+            subtitle: "Niñas, niños y adolescentes",
+            slides: [
+                { heading: "¿Qué derechos pueden vulnerarse?", points: [
+                        "Derecho a la educación: no matriculación, interrupción o discontinuidad de la trayectoria",
+                        "Derecho a la salud: no concurrencia a servicios bajo indicación médica, autolesiones, embarazo no intencional",
+                        "Derecho a la identidad y documentación: sin DNI o sin reconocimiento de identidad de género (Ley 26.743)",
+                        "Cualquier situación contemplada en el Art. 17 de la Ley Prov. 9.944",
+                        "📌 La escuela es parte del sistema de protección de derechos — su rol es primordial"
+                    ] },
+                { heading: "Primeras acciones", points: [
+                        "⚠️ Comunicar al equipo directivo de inmediato: los docentes no somos detectives ni podemos accionar solos",
+                        "Evitar investigaciones particulares o independientes por parte del docente",
+                        "Dialogar con el/la estudiante y su familia desde los acuerdos institucionales",
+                        "Articular en red con actores de la comunidad bajo la coordinación técnica",
+                        "Informar a la supervisión de zona a través de los canales jerárquicos",
+                        "📌 Antes de derivar, revisar estrategias pedagógicas de fortalecimiento del vínculo"
+                    ] },
+                { heading: "Protocolo de derivación", points: [
+                        "Completar Ficha de Posible Vulneración de Derechos oficial",
+                        "Evaluar la situación en conjunto con la Supervisión de Zona",
+                        "Articular con UDER Villa Dolores (SENAF Interior): Tel. 03544-426407",
+                        "El proceso escolar es totalmente autónomo de los procedimientos judiciales",
+                        "📌 La escuela debe agotar todas las instancias pedagógicas antes de interrumpir la trayectoria"
+                    ] },
+                { heading: "Marco normativo y apoyo", points: [
+                        "Ley 26.061 — Protección Integral de NNA",
+                        "Ley Prov. 9.944 — Protección NNA Córdoba",
+                        "Decreto 132/24 — Trayectorias Cuidadas (Sistema de Promoción y Protección)",
+                        "EPAE Interior: Tel. 0351-4462400 (Int. 2614) - Email: subdir.trayectoriaseducativas@gmail.com",
+                        "Convivencia Escolar: Tel. 0351-4462400 (Int. 2514) - Email: convivenciaybuentrato@cba.gov.ar",
+                        "📌 El Decreto 132/24 establece el marco de 'trayectorias cuidadas' como eje central"
+                    ] }
+            ]
+        }, {
+            color: "#B83232",
+            title: "Vulneración física/sexual",
+            subtitle: "Ámbito familiar o extrafamiliar",
+            slides: [
+                { heading: "¿Qué es?", points: [
+                        "Posible maltrato o abuso por un familiar (intrafamiliar)",
+                        "O por persona conocida o desconocida fuera del ámbito familiar",
+                        "La escuela NO investiga ni corrobora la veracidad del hecho",
+                        "La escuela SÍ tiene el deber de comunicarlo a los organismos competentes",
+                        "📌 No es tarea de la escuela investigar — sí poner en conocimiento"
+                    ] },
+                { heading: "Primeras acciones y escucha", points: [
+                        "⚠️ Comunicar inmediatamente a Dirección: los docentes no somos detectives ni podemos accionar solos",
+                        "Generar un espacio privado, seguro y de absoluta confianza con el/la estudiante",
+                        "No minimizar, no juzgar, ni realizar preguntas o interrogatorios innecesarios",
+                        "No confrontar bajo ningún concepto al/la estudiante con el/la supuesto/a agresor/a",
+                        "Partir de la credibilidad: el relato del menor es valioso e importante en sí mismo",
+                        "Resguardar rigurosamente lo conversado — la información no debe circular libremente",
+                        "📌 La escucha debe ser única y sin revictimización — evitar relatos repetidos"
+                    ] },
+                { heading: "Si hay urgencia inmediata", points: [
+                        "El/la estudiante NO queda solo/a en ningún momento en la escuela",
+                        "Si el/la agresor/a de la situación concurre a la escuela: llamar al 911",
+                        "Contactar de urgencia a UDER Villa Dolores (SENAF): Tel. 03544-426407",
+                        "Situaciones de extrema gravedad: radicar denuncia penal inmediata",
+                        "Sin urgencia inmediata: confección de Ficha de Vulneración → Unidad Judicial",
+                        "📌 La prioridad es la protección del menor — la denuncia penal es un deber"
+                    ] },
+                { heading: "Actores y recursos de emergencia", points: [
+                        "Docente → Directivo → Supervisión de Zona",
+                        "EPAE / Convivencia Escolar / Equipo ESI Provincial",
+                        "UDER Villa Dolores (SENAF): Tel. 03544-426407",
+                        "Unidad Judicial Villa Dolores (San Martín 156): Tel. 03544-424777",
+                        "Policía / Emergencias: Tel. 911",
+                        "📌 Siempre priorizar la articulación con el sistema de protección de derechos"
+                    ] }
+            ]
+        }, {
+            color: "#7B2D8B",
+            title: "Vulneración física/sexual",
+            subtitle: "Por adulto/a de la institución",
+            slides: [
+                { heading: "¿Qué es?", points: [
+                        "Posible vulneración perpetrada por un/a adulto/a de la institución",
+                        "Puede ser docente, preceptor/a, directivo/a u otro personal de la casa",
+                        "La escuela NO investiga la veracidad del hecho",
+                        "La escuela SÍ tiene el deber ineludible de actuar de inmediato",
+                        "📌 Este es un caso de extrema gravedad — activa protocolos especiales"
+                    ] },
+                { heading: "Primeras acciones", points: [
+                        "⚠️ Comunicar al equipo directivo de inmediato (o supervisión si el directivo es el implicado)",
+                        "Generar un espacio de escucha privado, cuidadoso y contenido con el/la estudiante",
+                        "No confrontar ni cruzar al/la estudiante con el/la agente institucional involucrado",
+                        "Resguardar estrictamente la información recibida — evitar comentarios entre el personal",
+                        "Solicitar la inmediata intervención de la supervisión de zona correspondiente",
+                        "📌 Nunca confrontar al estudiante con el adulto implicado — es función del sistema"
+                    ] },
+                { heading: "Protocolo institucional", points: [
+                        "Supervisión informa inmediatamente a la Dirección de Nivel",
+                        "Se comunica y convoca formalmente a la familia del/la estudiante afectado/a",
+                        "Se eleva la Ficha de Vulneración a la Unidad Judicial Villa Dolores",
+                        "El Ministerio de Educación inicia de oficio las acciones disciplinarias preventivas",
+                        "El resguardo institucional ocurre independientemente del proceder de la familia",
+                        "📌 La denuncia es obligatoria — no depende de la voluntad de la familia"
+                    ] },
+                { heading: "Actores y canales directos", points: [
+                        "Directivo → Supervisión de Zona → Dirección General de Nivel",
+                        "EPAE Interior: Tel. 0351-4462400 (Int. 2614) - Email: subdir.trayectoriaseducativas@gmail.com",
+                        "Unidad Judicial de Villa Dolores: Tel. 03544-424777",
+                        "Ministerio de Educación Córdoba (Área de Sumarios y Asuntos Jurídicos)",
+                        "UDER Villa Dolores (SENAF): Tel. 03544-426407",
+                        "📌 El Ministerio actúa de oficio — no se requiere que la familia denuncie primero"
+                    ] }
+            ]
+        }, {
+            color: "#C2185B",
+            title: "Vulneración física/sexual",
+            subtitle: "Por otro/a estudiante",
+            slides: [
+                { heading: "¿Qué es?", points: [
+                        "Posible vulneración a la integridad física y/o sexual",
+                        "Perpetrada por otro/a estudiante del mismo establecimiento educativo",
+                        "Se consideran críticamente la edad, la asimetría y la relación de poder",
+                        "La escuela NO investiga hechos penales, pero SÍ debe intervenir pedagógicamente",
+                        "📌 No es un conflicto entre pares común — implica una posible vulneración de derechos"
+                    ] },
+                { heading: "Primeras acciones", points: [
+                        "⚠️ Comunicar al directivo de inmediato: los docentes no somos detectives ni podemos accionar solos",
+                        "El directivo asume la conducción e informa formalmente a la Supervisión",
+                        "Brindar un espacio de escucha privada con el/la estudiante afectado/a",
+                        "No confrontar bajo ninguna circunstancia con el/la supuesto/a estudiante agresor/a",
+                        "Informar a ambas familias de los menores involucrados en instancias separadas",
+                        "Trabajar preventivamente desde un encuadre puramente pedagógico"
+                    ] },
+                { heading: "Protocolo y abordaje grupal", points: [
+                        "Analizar sanciones pedagógicas y reparatorias en el marco del AEC/AIC",
+                        "Reunión individual y obligatoria con cada familia involucrada",
+                        "Trabajar con el grupo clase desde la ESI sin exponer nunca al/la afectado/a",
+                        "Supervisión de zona evalúa si corresponde presentar Ficha de Vulneración",
+                        "📌 Separar la conducta de la identidad — no etiquetar al estudiante como 'agresor'"
+                    ] },
+                { heading: "Actores y recursos", points: [
+                        "Docente → Directivo → Supervisión → Dirección de Nivel",
+                        "EPAE Interior: Tel. 0351-4462400 (Int. 2614) - Email: subdir.trayectoriaseducativas@gmail.com",
+                        "Convivencia Escolar Córdoba: Tel. 0351-4462400 (Int. 2514) - Email: convivenciaybuentrato@cba.gov.ar",
+                        "Familias de ambos estudiantes (Citaciones por separado)",
+                        "UDER Villa Dolores (SENAF): Tel. 03544-426407",
+                        "📌 Trabajar con el grupo desde la ESI es clave para la prevención"
+                    ] }
+            ]
+        }, {
+            color: "#0E7A6E",
+            title: "Violencia digital",
+            subtitle: "Con intervención de personas adultas",
+            slides: [
+                { heading: "¿Qué figuras abarca?", points: [
+                        "Grooming: adulto genera confianza para obtener material sexual de un/a menor",
+                        "Sextorsión: amenaza de difundir material íntimo para obtener algo a cambio",
+                        "Deep Fake / Porn Deep Fake: imágenes o videos manipulados con inteligencia artificial",
+                        "Captación para redes de trata de personas a través de entornos virtuales",
+                        "Ciberflashing: envío de material erótico o pornográfico sin consentimiento explícito",
+                        "📌 Todas estas conductas constituyen delitos penales"
+                    ] },
+                { heading: "Primeras acciones", points: [
+                        "⚠️ Comunicar inmediatamente a Dirección: los docentes no somos detectives ni podemos accionar solos",
+                        "Generar condiciones institucionales de confianza para que los/as estudiantes pidan ayuda",
+                        "Escucha privada y empática: no minimizar, no culpabilizar, no revictimizar al afectado",
+                        "NO reenviar el material bajo ningún concepto — constituye un delito penal si hay menores",
+                        "Intervenir de forma coordinada para frenar y detener la viralización digital",
+                        "⚠️ Si el agresor es un familiar, NO se debe contactar a la familia como primer paso. Se debe dar aviso URGENTE a SENAF / UDER (Tel. 03544-426407) para proteger al menor.",
+                        "📌 La Ley Olimpia (27.736) tipifica la violencia digital — la escuela debe actuar"
+                    ] },
+                { heading: "Manejo estricto de evidencia", points: [
+                        "Registrar hechos por escrito en actas: fechas, actores, plataformas",
+                        "NO borrar la evidencia digital bajo ningún concepto — corresponde a la justicia",
+                        "NO recolectar ni almacenar evidencia de dispositivos de estudiantes",
+                        "Las capturas de pantalla simples NO tienen validez legal formal",
+                        "Colocar el dispositivo en 'modo avión' para preservar el estado de la evidencia",
+                        "📌 La escuela no es perito — solo resguarda y comunica"
+                    ] },
+                { heading: "Actores y denuncias", points: [
+                        "Directivo → Supervisión → EPAE Interior: Tel. 0351-4462400 (Int. 2614) - Email: subdir.trayectoriaseducativas@gmail.com",
+                        "Fiscalía de Delitos Informáticos de Córdoba: Tel. 0351-4481000",
+                        "Unidad Judicial de Villa Dolores (Denuncias presenciales): Tel. 03544-424777",
+                        "UDER Villa Dolores (SENAF): Tel. 03544-426407",
+                        "Familias de los estudiantes afectados (solo si el agresor NO es familiar)",
+                        "📌 La denuncia penal es obligatoria en estos casos"
+                    ] }
+            ]
+        }, {
+            color: "#6B6B00",
+            title: "Violencia digital",
+            subtitle: "Entre estudiantes",
+            slides: [
+                { heading: "¿Qué figuras abarca?", points: [
+                        "Ciberbullying: acoso sostenido entre pares a través de entornos virtuales",
+                        "Happy Slapping: registrar en video y difundir una agresión física o sexual",
+                        "Deep Fake: imágenes manipuladas digitalmente para humillar a la víctima",
+                        "Ciberflashing: envío no consentido de contenido erótico entre alumnos/as",
+                        "Discurso de odio en línea por motivos de identidad, género, etnia o físico",
+                        "📌 La violencia digital impacta la dinámica escolar, familiar y social"
+                    ] },
+                { heading: "Primeras acciones", points: [
+                        "⚠️ Comunicar inmediatamente a Dirección: los docentes no somos detectives ni podemos accionar solos",
+                        "Ofrecer una escucha privada con la persona afectada: sin juzgar ni minimizar",
+                        "NO reenviar el material recibido — es considerado delito si involucra menores de edad",
+                        "Intervenir de inmediato a nivel institucional para frenar la propagación o viralización",
+                        "Garantizar la comunicación a supervisión y convocar a las familias de los afectados",
+                        "📌 La difusión no consentida de material íntimo de menores es delito (Ley 27.736)"
+                    ] },
+                { heading: "Protocolo y sanciones", points: [
+                        "Implementar sanciones y acciones reparadoras en el marco estricto del AEC",
+                        "Son institucionalmente responsables quienes inician la difusión Y quienes reenvían",
+                        "Trabajo pedagógico transversal sobre consentimiento, privacidad e imagen",
+                        "Registrar todo el relato por escrito sin reproducir ni guardar el contenido digital",
+                        "Supervisión evalúa la pertinencia de la Ficha de Vulneración",
+                        "📌 Las sanciones deben ser proporcionales y con enfoque reparador"
+                    ] },
+                { heading: "Actores de intervención", points: [
+                        "Docente → Equipo Directivo → Supervisión de Zona",
+                        "EPAE Interior (Región Traslasierra): Tel. 0351-4462400 (Int. 2614) - Email: subdir.trayectoriaseducativas@gmail.com",
+                        "Convivencia Escolar Córdoba: Tel. 0351-4462400 (Int. 2514) - Email: convivenciaybuentrato@cba.gov.ar",
+                        "Familias de todos los estudiantes involucrados/as (Citación formal)",
+                        "Unidad Judicial local en caso de escalar a delitos penales: Tel. 03544-424777",
+                        "📌 Trabajar con el grupo desde la ESI y ciudadanía digital es preventivo"
+                    ] }
+            ]
+        }, {
+            color: "#2C3E50",
+            title: "Afecciones subjetivas",
+            subtitle: "Autolesiones · Suicidio",
+            slides: [
+                { heading: "¿Qué situaciones comprende?", points: [
+                        "Autolesiones: daño corporal realizado SIN intención de morir — señal de malestar severo",
+                        "Ideación suicida: pensamientos o planes sobre la muerte, ya sean pasivos o activos",
+                        "Intento de suicidio: acción con intención de morir clara que no resulta fatal",
+                        "Suicidio consumado: fenómeno complejo y multicausal — nunca hay una única razón",
+                        "Cada conducta requiere obligatoriamente un abordaje institucional diferente",
+                        "📌 El suicidio es multicausal — no responde a una única razón"
+                    ] },
+                { heading: "Señales de alerta en el aula", points: [
+                        "Cambios bruscos y llamativos de conducta, rendimiento o humor habitual",
+                        "Aislamiento marcado y ausencias frecuentes sin justificación clara",
+                        "Autolesiones visibles o conductas de despedida (regalar objetos de mucho valor)",
+                        "Expresiones verbales o escritas frecuentes sobre querer 'descansar para siempre'",
+                        "Borrar perfiles de redes sociales o publicar mensajes con tonos de despedida",
+                        "📌 No hay una señal única — hay que prestar atención a patrones"
+                    ] },
+                { heading: "Primeras acciones de resguardo", points: [
+                        "⚠️ Comunicar al directivo de inmediato: los docentes no somos detectives ni podemos accionar solos",
+                        "Ofrecer escucha privada y validación afectiva sincera: 'lo que sentís importa'",
+                        "NO prometer guardar el secreto al estudiante bajo ninguna circunstancia o pacto",
+                        "NO dejar sola a la persona bajo ningún concepto ante un riesgo que sea inminente",
+                        "Informar de manera obligatoria a la familia del/la estudiante ese mismo día",
+                        "Articular la derivación inmediata con salud mental, EPAE o Convivencia Escolar",
+                        "📌 La validación emocional es una herramienta clave: 'lo que sentís tiene sentido'"
+                    ] },
+                { heading: "Lo que NO se recomienda hacer", points: [
+                        "✕ Minimizar el malestar: 'no es para tanto', 'tenés todo un futuro por delante'",
+                        "✕ Prometer confidencialidad o pactar secretos sobre su integridad física",
+                        "✕ Dejar sola a la persona in crisis en cualquier dependencia escolar",
+                        "✕ Difundir o detallar públicamente el método utilizado — riesgo de imitación (Efecto Werther)",
+                        "✕ Intervenir de forma aislada e independiente, fuera del equipo de la escuela",
+                        "📌 La prevención del suicidio es un compromiso colectivo — nunca actuar solo"
+                    ] },
+                { heading: "Actores y teléfonos de urgencia", points: [
+                        "Docente → Directivo → Supervisión de Zona",
+                        "Hospital Regional Villa Dolores (Salud Mental): Tel. 03544-426411",
+                        "EPAE Interior (Región Traslasierra): Tel. 0351-4462400 (Int. 2614) - Email: subdir.trayectoriaseducativas@gmail.com",
+                        "Convivencia Escolar Córdoba: Tel. 0351-4462400 (Int. 2514) - Email: convivenciaybuentrato@cba.gov.ar",
+                        "Centro de Asistencia al Suicida Córdoba (Línea de escucha): Tel. 0351-4265751",
+                        "Emergencias Médicas / Policía: Tel. 911",
+                        "📌 Salud y educación trabajan juntas — la articulación es clave"
+                    ] }
+            ]
+        }, {
+            color: "#7D3C00",
+            title: "Consumo y drogas",
+            subtitle: "En el ámbito escolar",
+            slides: [
+                { heading: "Las 4 situaciones típicas", points: [
+                        "Situación 1: Estudiante que consume de forma crónica y afecta su trayectoria",
+                        "Situación 2: Malestar físico agudo y visible durante el horario de la jornada escolar",
+                        "Situación 3: Presencia, tenencia o circulación de sustancias dentro de la escuela",
+                        "Situación 4: Sospecha o constatación de venta de sustancias en el entorno escolar"
+                    ], note: "Las situaciones 3 y 4 representan las de mayor urgencia institucional." },
+                { heading: "Primeras acciones", points: [
+                        "⚠️ Comunicar inmediatamente a Dirección: los docentes no somos detectives ni podemos accionar solos",
+                        "Situación 1: Diálogo en espacio seguro — articular el abordaje con la familia",
+                        "Situación 2: Llamar de manera urgente al servicio de emergencias médicas / Hospital",
+                        "Situación 3: Directivo convoca urgente a la familia — resguardo de sustancia bajo llave en Dirección",
+                        "Situación 4: El equipo directivo evalúa y define acciones legales junto con supervisión",
+                        "📌 El consumo problemático es un fenómeno social y de salud — no es un problema individual o moral"
+                    ] },
+                { heading: "Reglas institucionales estrictas", points: [
+                        "NO revisar las pertenencias o mochilas del/la estudiante (potestad exclusiva de la fuerza pública)",
+                        "NO manipular, probar ni testear la sustancia encontrada bajo ningún pretexto",
+                        "La sustancia queda guardada bajo llave en Dirección hasta la llegada de las autoridades",
+                        "El Ministerio Público Fiscal (MPF) es el único con potestad legal para retirarla",
+                        "Registrar exhaustivamente todo por escrito en actas institucionales con firmas",
+                        "📌 La escuela no investiga — solo resguarda y comunica"
+                    ] },
+                { heading: "Actores y canales de asistencia", points: [
+                        "Docente → Equipo Directivo → Supervisión de Zona",
+                        "Prog. Cuidados y Prevención en el Ámbito Escolar: Tel. 0351-4462400 (Int. 2506) - Email: cuidadosyprevencion.cba@me.cba.gov.ar",
+                        "EPAE Interior: Tel. 0351-4462400 (Int. 2614) - Email: subdir.trayectoriaseducativas@gmail.com",
+                        "Secretaría de Prevención y Asistencia de las Adicciones Córdoba: Tel. 351-3810582",
+                        "Fuerza Policial Antinarcotráfico (FPA - Denuncias Anónimas): Tel. 0800-888-8080",
+                        "UDER Villa Dolores (SENAF): Tel. 03544-426407",
+                        "📌 El Programa Cuidados y Prevención es el canal específico del Ministerio"
+                    ] }
+            ]
+        }, {
+            color: "#1A4E7A",
+            title: "Violencia hacia personal",
+            subtitle: "Personas adultas hacia docentes",
+            slides: [
+                { heading: "Definición de alcances", points: [
+                        "Agresiones verbales, amenazas o agresiones físicas de familiares hacia docentes o personal",
+                        "El conflicto es inherente a la escuela — debe canalizarse por vías institucionales",
+                        "Deben detectarse, prevenirse y afrontarse sin responder jamás con más violencia",
+                        "El resguardo de la integridad del trabajador es la prioridad absoluta",
+                        "📌 La violencia hacia el personal docente es una vulneración de sus derechos laborales"
+                    ] },
+                { heading: "Primeras acciones", points: [
+                        "⚠️ Comunicar inmediatamente a Dirección: los docentes no somos detectives ni podemos accionar solos",
+                        "Evitar el ingreso de la persona abiertamente agresiva al establecimiento si fuera posible",
+                        "Pedir colaboración de otros/as adultos/as de la institución para oficiar de testigos directos",
+                        "Mantener la calma profesional en todo momento — no responder bajo ninguna forma de agravio",
+                        "Proponer institucionalmente una reunión posterior formal con el equipo directivo labrando acta",
+                        "Mantener la escena del conflicto totalmente alejada de la vista de los/as estudiantes",
+                        "📌 La denuncia penal es un derecho del trabajador agredido"
+                    ] },
+                { heading: "Si la persona ingresa con violencia", points: [
+                        "Llamar de urgencia a la Dirección de Seguridad de Escuelas: Cel. 351-8039687",
+                        "Atender a la persona entre dos o más adultos/as de la institución en Dirección",
+                        "No responder con violencia bajo ningún concepto — intentar bajar los decibeles",
+                        "Si no se depone la actitud violenta: llamar inmediatamente al 911 (Policía local)",
+                        "Realizar de forma obligatoria la denuncia penal correspondiente al finalizar el hecho",
+                        "📌 La seguridad del personal es responsabilidad del Estado"
+                    ] },
+                { heading: "Actores y recursos legales", points: [
+                        "Docente afectado/a → Equipo Directivo → Supervisión de Zona",
+                        "Dirección de Seguridad de Escuelas (Ministerio): Cel. 351-8039687",
+                        "Policía de Villa Dolores (Departamental San Javier): Tel. 911 / 03544-426111",
+                        "Unidad Judicial de Villa Dolores: Tel. 03544-424777",
+                        "EPAE Interior / Convivencia Escolar (Acompañamiento institucional al docente) - Email: subdir.trayectoriaseducativas@gmail.com",
+                        "📌 El Ministerio de Educación tiene un área específica de Seguridad Escolar"
+                    ] }
+            ]
+        }, {
+            color: "#922B21",
+            title: "Presencia de armas",
+            subtitle: "En el ámbito escolar",
+            slides: [
+                { heading: "Tipos de armas y regla de oro", points: [
+                        "Armas de fuego: pistolas, revólveres, rifles, escopetas o elementos explosivos caseros",
+                        "Armas blancas: cuchillos, navajas, cortaplumas, dagas o estiletes",
+                        "Armas impropias: objetos cotidianos usados deliberadamente para agredir (tijeras, trinchetas)",
+                        "Regla de oro fundamental: SIEMPRE presumir que el arma ES REAL y está CARGADA",
+                        "Solo las fuerzas de seguridad pública autorizadas pueden retirar un arma de fuego",
+                        "📌 La presencia de armas en la escuela es una emergencia — activa protocolos de máxima urgencia"
+                    ] },
+                { heading: "Primeras acciones críticas", points: [
+                        "⚠️ Comunicar inmediatamente a Dirección: los docentes no somos detectives ni podemos accionar solos",
+                        "NO tocar, manipular ni mover el arma bajo ninguna circunstancia o pretexto",
+                        "Convocar al/la estudiante a un espacio de diálogo cuidado, controlado y sin testigos",
+                        "Si el/la estudiante tiene el arma en sus manos: pedirle que apunte hacia un lugar seguro, que saque el dedo del gatillo y que coloque el arma en una superficie horizontal de la que no pueda caerse.",
+                        "Si NO entrega el arma voluntariamente: llamar urgente al 911 y a Seguridad de Escuelas",
+                        "Si la entrega: resguardarla de inmediato en Dirección sin tocarla y llamar al 911",
+                        "Si la manipula activamente de forma peligrosa: evacuar al resto del grupo de inmediato",
+                        "📌 La prioridad es la seguridad de toda la comunidad educativa"
+                    ] },
+                { heading: "Protocolo de resguardo de vida", points: [
+                        "NO tocar el arma encontrada, NO revisar las pertenencias del/la estudiante afectado/a",
+                        "Apartar al resto de los/as estudiantes del área de manera rápida y ordenada",
+                        "Transmitir calma y tratar de dialogar con tonos bajos y serenidad",
+                        "Llamar a la familia o tutor/a legal responsable de manera urgente",
+                        "Brindar primeros auxilios si hubo lesiones físicas accidentales o intencionales",
+                        "📌 La evacuación debe ser ordenada y sin generar pánico"
+                    ] },
+                { heading: "Actores de máxima urgencia", points: [
+                        "Docente en aula → Equipo Directivo → Supervisión de Zona",
+                        "Dirección de Seguridad de Escuelas (Urgencias): Cel. 351-8039687",
+                        "Policía de la Provincia de Córdoba / Emergencias: Tel. 911",
+                        "Hospital Regional Villa Dolores (Guardia médica de urgencia): Tel. 03544-426411",
+                        "Ministerio Público Fiscal / Unidad Judicial local: Tel. 03544-424777",
+                        "Bienestar Educativo (Subsecretaría de Fortalecimiento Institucional) - Email: subdir.trayectoriaseducativas@gmail.com",
+                        "📌 La fuerza pública es la única que puede retirar el arma del establecimiento"
+                    ] }
+            ]
+        }];
+
+        // ────────────────────────────────────────────
+        // ACTORES INTERVINIENTES (con correos)
+        // ────────────────────────────────────────────
+
+        const ACTORS = [{
+            name: "EPAE",
+            subtitle: "Equipo Profesional de Acompañamiento Educativo",
+            color: "#4A709C",
+            points: [
+                "¿Qué es?: Dispositivo del Ministerio de Educación de la Provincia conformado por equipos interdisciplinares.",
+                "Función clave: Brinda soporte y asesoría técnico-pedagógica frente a situaciones complejas que alteren la convivencia o afecten de forma severa las trayectorias de los estudiantes.",
+                "Contacto Región Traslasierra / Interior: Tel. 0351-4462400 (Interno 2614) - Email: subdir.trayectoriaseducativas@gmail.com"
+            ]
+        }, {
+            name: "UDER Villa Dolores",
+            subtitle: "Unidad de Desarrollo Regional - SENAF",
+            color: "#2E8B57",
+            points: [
+                "¿Qué es?: Organismo local técnico y administrativo dependiente de la Secretaría de Niñez, Adolescencia y Familia (SENAF).",
+                "Función clave: Actúa de forma obligatoria cuando se constata o sospecha una vulneración grave de derechos a un menor, de acuerdo a la Ley Provincial 9.944, especialmente en entornos intrafamiliares.",
+                "Contacto Directo Local: Tel. 03544-426407."
+            ]
+        }, {
+            name: "Convivencia Escolar",
+            subtitle: "Programa de Convivencia y Buen Trato Córdoba",
+            color: "#8E44AD",
+            points: [
+                "¿Qué es?: Programa central que coordina y diseña las políticas gubernamentales de vinculación dentro de las instituciones escolares cordobesas.",
+                "Función clave: Ofrece lineamientos frente a dinámicas de acoso (bullying) o tensiones grupales crónicas para revisar y adaptar los Acuerdos Escolares de Convivencia (AEC).",
+                "Contacto Central: Tel. 0351-4462400 (Interno 2514) - Email: convivenciaybuentrato@cba.gov.ar"
+            ]
+        }, {
+            name: "Seguridad de Escuelas",
+            subtitle: "Dirección de Seguridad de Escuelas (Ministerio)",
+            color: "#D35400",
+            points: [
+                "¿Qué es?: Área ministerial de emergencia enfocada en resguardar la seguridad física perimetral e interna de los centros educativos.",
+                "Función clave: Interviene de forma inmediata ante hechos delictivos flagrantes o intrusiones violentas cometidas por personas adultas o ajenas a la institución.",
+                "Contacto Celular Directo (Urgencias): Cel. 351-8039687."
+            ]
+        }, {
+            name: "Unidad Judicial / Fiscalía",
+            subtitle: "Sede de Recepción de Denuncias Penales",
+            color: "#34495E",
+            points: [
+                "¿Qué es?: Dependencia del Ministerio Público Fiscal (MPF) de la Provincia de Córdoba instalada de forma local.",
+                "Función clave: Instancia penal obligatoria adonde se deben radicar denuncias formales ante situaciones que constituyan presuntos delitos tipificados (abusos sexuales, maltrato físico grave o presencia de armas).",
+                "Dirección Física: San Martín 156 (Villa Dolores) · Tel. 03544-424777."
+            ]
+        }];
+
+        // ────────────────────────────────────────────
+        // ESTADO DE LA APLICACIÓN
+        // ────────────────────────────────────────────
+
+        let view = 'home';
+        let currentTopic = null;
+        let currentActor = null;
+        let currentSlide = 0;
+        let touchStartX = null;
+        let slideKey = 0;
+        let isTransitioning = false;
+
+        // ────────────────────────────────────────────
+        // RENDER PRINCIPAL
+        // ────────────────────────────────────────────
+
+        function render() {
+            const app = document.getElementById('app');
+            if (view === 'home') renderHome(app);
+            else if (view === 'topic') renderPresentation(app);
+            else if (view === 'actors_menu') renderActorsMenu(app);
+            else if (view === 'actor_detail') renderActorDetail(app);
+        }
+
+        // ────────────────────────────────────────────
+        // HOME
+        // ────────────────────────────────────────────
+
+        function renderHome(app) {
+            app.innerHTML = `
+            <div class="home">
+              <div class="home-header">
+                <span class="badge">AcompañarCBA · Córdoba</span>
+                <h1>Situaciones complejas<br>en la vida escolar</h1>
+                <p>Tocá una problemática para ver orientaciones de intervención</p>
+                <a href="https://www.igualdadycalidadcba.gov.ar/SIPEC-CBA/SFI/DGBE/doc/GuiaInterProtSitVidaEsc-UNIFICADO-2026-03-02.pdf" target="_blank" class="doc-btn">
+                  📄 Ver Guía Oficial Unificada (PDF)
+                </a>
+              </div>
+
+              <div class="grid">
+                ${TOPICS.map((t, i) => `
+                  <div class="card" onclick="goToTopic(${i})">
+                    <div class="card-accent" style="background:${t.color}"></div>
+                    <div class="card-title">${t.title}</div>
+                    <div class="card-sub">${t.subtitle}</div>
+                    <span class="card-arrow">›</span>
+                  </div>
+                `).join('')}
+
+                <div class="card actors-menu-btn" onclick="goToActorsMenu()">
+                  <div class="card-accent" style="background:#5A5248"></div>
+                  <div class="card-title">Actores intervinientes</div>
+                  <div class="card-sub">Organismos y contactos</div>
+                  <span class="card-arrow">›</span>
+                </div>
+              </div>
+              <div class="home-footer">
+                Guía AcompañarCBA · Ministerio de Educación de Córdoba · 2026
+              </div>
+            </div>
+          `;
+        }
+
+        // ────────────────────────────────────────────
+        // ACTORES - MENÚ
+        // ────────────────────────────────────────────
+
+        function renderActorsMenu(app) {
+            app.innerHTML = `
+            <div class="home">
+              <div class="home-header" style="align-items: flex-start; text-align: left; padding-top: 24px;">
+                <button class="back-btn" onclick="goHome()" style="background:#5A5248; margin-bottom: 16px;">←</button>
+                <h1>Actores e Instituciones</h1>
+                <p>Seleccioná un organismo oficial para revisar sus competencias específicas y vías de comunicación directa.</p>
+              </div>
+              <div class="grid" style="grid-template-columns: 1fr;">
+                ${ACTORS.map((act, i) => `
+                  <div class="card" onclick="goToActorDetail(${i})">
+                    <div class="card-accent" style="background:${act.color}"></div>
+                    <div class="card-title" style="font-size:14px;">${act.name}</div>
+                    <div class="card-sub" style="font-size:11.5px;">${act.subtitle}</div>
+                    <span class="card-arrow">›</span>
+                  </div>
+                `).join('')}
+              </div>
+              <div class="home-footer">
+                Guía AcompañarCBA · Ministerio de Educación de Córdoba · 2026
+              </div>
+            </div>
+          `;
+        }
+
+        // ────────────────────────────────────────────
+        // ACTORES - DETALLE
+        // ────────────────────────────────────────────
+
+        function renderActorDetail(app) {
+            const actor = ACTORS[currentActor];
+            const pointsHtml = actor.points.map(p => `
+              <li class="slide-point">
+                <div class="point-dot" style="background:${actor.color}"></div>
+                <span class="point-text">${p}</span>
+              </li>
+            `).join('');
+
+            app.innerHTML = `
+            <div class="pres">
+              <div class="pres-header" style="background:${actor.color}">
+                <button class="back-btn" onclick="goToActorsMenu()">←</button>
+                <div class="pres-header-text">
+                  <div class="pres-topic-name">${actor.name}</div>
+                  <div class="pres-topic-sub">Información Institucional</div>
+                </div>
+              </div>
+
+              <div class="slide-area">
+                <div class="slide-container" style="position:relative; min-height:300px;">
+                  <div class="slide-card slide-in">
+                    <div class="slide-heading-accent" style="background:${actor.color}"></div>
+                    <h2 class="slide-heading" style="color:${actor.color};">${actor.subtitle}</h2>
+                    <ul class="slide-points">${pointsHtml}</ul>
+                  </div>
+                </div>
+              </div>
+
+              <div class="nav">
+                <button class="nav-btn next" style="background:${actor.color}" onclick="goToActorsMenu()">Volver al Listado</button>
+              </div>
+            </div>
+          `;
+        }
+
+        // ────────────────────────────────────────────
+        // PRESENTACIÓN (SLIDES) - CON PUNTO DE PROGRESO Y CORREOS
+        // ────────────────────────────────────────────
+
+        function renderPresentation(app) {
+            const topic = TOPICS[currentTopic];
+            const slide = topic.slides[currentSlide];
+            const total = topic.slides.length;
+            const progress = ((currentSlide + 1) / total) * 100;
+
+            const isDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+            let headingStyle = '';
+            if (isDark) {
+                headingStyle = `style="color:${topic.color}; text-shadow: 0 0 20px rgba(255,255,255,0.15);"`;
+            } else {
+                headingStyle = `style="color:${topic.color};"`;
+            }
+
+            const pointsHtml = slide.points.map(p => {
+                const isAlert = p.startsWith('✕');
+                return `<li class="slide-point">
+                <div class="point-dot" style="background:${isAlert ? '#B33A2A' : topic.color}"></div>
+                <span class="point-text ${isAlert ? 'alert' : ''}">${p}</span>
+              </li>`;
+            }).join('');
+
+            const noteHtml = slide.note ? `<div class="slide-note"><strong>Nota:</strong> ${slide.note}</div>` : '';
+
+            const isPrimerasAcciones = slide.heading.toLowerCase().includes('primeras acciones');
+            const fichaHtml = isPrimerasAcciones ? `
+              <div class="ficha-recordatorio">
+                ⚠️ <strong>Ficha de Vulneración:</strong> En esta situación, si se vulneran derechos, completá la <strong>Ficha de Posible Vulneración de Derechos</strong> y articulá con <strong>SENAF / UDER</strong> (Tel. 03544-426407).
+              </div>
+            ` : '';
+
+            // ── DETECCIÓN DE CANTIDAD DE PUNTOS PARA APLICAR CLASE COMPACT ──
+            const pointCount = slide.points.length;
+            let compactClass = '';
+            if (pointCount >= 6) {
+                compactClass = 'compact';
+            }
+
+            const container = document.createElement('div');
+            container.className = 'slide-container';
+            container.style.position = 'relative';
+            container.style.width = '100%';
+            container.style.minHeight = '300px';
+            container.style.height = 'auto';
+
+            const currentSlideDiv = document.createElement('div');
+            currentSlideDiv.className = `slide-card slide-in ${compactClass}`;
+            currentSlideDiv.id = `slide-${slideKey}`;
+            currentSlideDiv.innerHTML = `
+              <div class="slide-heading-accent" style="background:${topic.color}"></div>
+              <h2 class="slide-heading" ${headingStyle}>${slide.heading}</h2>
+              <ul class="slide-points">${pointsHtml}</ul>
+              ${noteHtml}
+              ${fichaHtml}
+              <div class="slide-source">
+                Fuente: Guía AcompañarCBA - Ministerio de Educación de Córdoba, 2026
+              </div>
+            `;
+
+            if (window._previousSlideHTML) {
+                const previousSlideEl = document.createElement('div');
+                previousSlideEl.className = `slide-card slide-out ${compactClass}`;
+                previousSlideEl.innerHTML = window._previousSlideHTML;
+                container.appendChild(previousSlideEl);
+            }
+
+            container.appendChild(currentSlideDiv);
+            window._previousSlideHTML = currentSlideDiv.innerHTML;
+
+            app.innerHTML = `
+            <div class="pres" id="pres-root">
+              <div class="pres-header" style="background:${topic.color}">
+                <button class="back-btn" onclick="goHome()">←</button>
+                <div class="pres-header-text">
+                  <div class="pres-topic-name">${topic.title}</div>
+                  <div class="pres-topic-sub">${topic.subtitle}</div>
+                </div>
+                <div class="slide-count">${currentSlide + 1}/${total}</div>
+              </div>
+
+              <!-- BARRA DE PROGRESO CON PUNTO VISUAL -->
+              <div class="progress-bar-wrap">
+                <div class="progress-bar-fill" style="width:${progress}%; background:${topic.color};"></div>
+                <div class="progress-dot" style="left: ${progress}%; background: ${topic.color};"></div>
+              </div>
+
+              <div class="slide-area" id="slide-area"
+                   onmousedown="onTouchStart(event)" onmouseup="onTouchEnd(event)"
+                   ontouchstart="onTouchStartTouch(event)" ontouchend="onTouchEndTouch(event)">
+              </div>
+
+              <div class="nav">
+                <button class="nav-btn prev" onclick="prevSlide()" ${currentSlide === 0 ? 'disabled' : ''}>← Anterior</button>
+                <button class="nav-btn next" style="background:${topic.color}" onclick="${currentSlide < total - 1 ? 'nextSlide()' : 'goHome()'}">${currentSlide < total - 1 ? 'Siguiente →' : 'Inicio'}</button>
+              </div>
+            </div>
+          `;
+
+            const slideArea = document.getElementById('slide-area');
+            if (slideArea) {
+                slideArea.innerHTML = '';
+                slideArea.appendChild(container);
+            }
+
+            const area = document.getElementById('slide-area');
+            if (area) {
+                area.addEventListener('touchstart', e => { touchStartX = e.touches[0].clientX; }, { passive: true });
+                area.addEventListener('touchend', e => {
+                    if (touchStartX === null) return;
+                    const diff = touchStartX - e.changedTouches[0].clientX;
+                    if (Math.abs(diff) > 50) {
+                        if (diff > 0) nextSlide();
+                        else prevSlide();
+                    }
+                    touchStartX = null;
+                }, { passive: true });
+            }
+        }
+
+        // ────────────────────────────────────────────
+        // NAVEGACIÓN
+        // ────────────────────────────────────────────
+
+        function goToTopic(id) {
+            view = 'topic';
+            currentTopic = id;
+            currentSlide = 0;
+            slideKey++;
+            window._previousSlideHTML = null;
+            render();
+            window.scrollTo(0, 0);
+        }
+
+        function goToActorsMenu() {
+            view = 'actors_menu';
+            currentActor = null;
+            window._previousSlideHTML = null;
+            render();
+            window.scrollTo(0, 0);
+        }
+
+        function goToActorDetail(id) {
+            view = 'actor_detail';
+            currentActor = id;
+            window._previousSlideHTML = null;
+            render();
+            window.scrollTo(0, 0);
+        }
+
+        function goHome() {
+            view = 'home';
+            currentTopic = null;
+            currentSlide = 0;
+            window._previousSlideHTML = null;
+            render();
+            window.scrollTo(0, 0);
+        }
+
+        function nextSlide() {
+            if (isTransitioning) return;
+            const total = TOPICS[currentTopic].slides.length;
+            if (currentSlide < total - 1) {
+                isTransitioning = true;
+                currentSlide++;
+                slideKey++;
+                render();
+                setTimeout(() => { isTransitioning = false; }, 400);
+            }
+        }
+
+        function prevSlide() {
+            if (isTransitioning) return;
+            if (currentSlide > 0) {
+                isTransitioning = true;
+                currentSlide--;
+                slideKey++;
+                render();
+                setTimeout(() => { isTransitioning = false; }, 400);
+            }
+        }
+
+        // ────────────────────────────────────────────
+        // EVENTOS DE TECLADO Y SWIPE
+        // ────────────────────────────────────────────
+
+        document.addEventListener('keydown', (e) => {
+            if (view === 'topic') {
+                if (e.key === 'ArrowRight') nextSlide();
+                else if (e.key === 'ArrowLeft') prevSlide();
+            }
+        });
+
+        function onTouchStart(e) { touchStartX = e.clientX; }
+        function onTouchEnd(e) {
+            if (touchStartX === null) return;
+            const diff = touchStartX - e.clientX;
+            if (Math.abs(diff) > 60) {
+                if (diff > 0) nextSlide();
+                else prevSlide();
+            }
+            touchStartX = null;
+        }
+        function onTouchStartTouch(e) { touchStartX = e.touches[0].clientX; }
+        function onTouchEndTouch(e) {
+            if (touchStartX === null) return;
+            const diff = touchStartX - e.changedTouches[0].clientX;
+            if (Math.abs(diff) > 50) {
+                if (diff > 0) nextSlide();
+                else prevSlide();
+            }
+            touchStartX = null;
+        }
+
+        window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => {
+            if (view === 'topic') {
+                render();
+            }
+        });
+
+        render();
+    </script>
+
+</body>
+</html>
